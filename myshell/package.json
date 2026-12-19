@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "myshell",
+  "version": "1.0.0",
+  "description": "A custom command-line shell built with Node.js",
+  "main": "shell.js",
+  "scripts": {
+    "start": "node shell.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bin": {
+    "myshell": "./shell.js"
+  }
+}
