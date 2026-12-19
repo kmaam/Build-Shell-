@@ -1,12 +1,16 @@
-input: process.stdin //it listen the keyboard input
-output: process.stdout //it print the output to the screen
+#!/usr/bin/env node
+
+import readline from "node:readline";
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout,
+  prompt: "$ "
+});
 
 rl.on("line", (line) => {
-  console.log(line);
+  console.log(`${line}: command not found`);
   rl.prompt();
 });
 
-rl.prompt(); // show "$" the first time
-for await (const line of rl) {
-  console.log(line);
-}
+rl.prompt();
