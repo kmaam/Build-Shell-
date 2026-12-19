@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+
+// myshell/src/REPL.js
+import readline from "node:readline";
+// Import the handleBuiltin function from Builtin.js
+import { handleBuiltin } from "./Builtin.js";
+
+// Start the REPL (Read-Eval-Print Loop)
+export function startRepl() {
+
+    // Create terminal interface
+    const rl = readline.createInterface({
+        input: process.stdin,
+        output: process.stdout,
+        prompt: "$ "
+    });
+
+    // Listen for user input
+    rl.on("line", (line) => {
+        // Trim whitespace from the input line
+        const commandLine = line.trim();
+
+        // Handle empty input
+        if (commandLine === "") {
+            rl.prompt();
+            return;
+        }
+
+        // Split command and arguments
+        const [command, ...args] = commandLine.split(/\s+/);
+
+        // Handle builtin commands
+        const handled = handleBuiltin(command, args, rl);
+
+        // If the command is not a builtin, print an error message
+            if (!handled) {
+                // Print error message for unknown command
+            console.log(`${command}: command not found`);
+            // Display prompt again
+             rl.prompt();
+}
+    });
+
+    // Handle Ctrl+D
+    rl.on("close", () => {
+        // Print exit message
+        console.log("Shell terminated");
+    });
+    // Display the initial prompt
+    rl.prompt();
+}

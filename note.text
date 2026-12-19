@@ -95,3 +95,41 @@ Meaning: The shebang tells the operating system to execute the file using Node.j
 
 
 
+
+
+
+// REPL (Read-Eval-Print Loop) //
+---------------------------------
+
+What does it mean?
+- import → Bring functionality from another module into your file.
+- readline → The name we're giving to the imported module.
+- "node:readline" → Node.js's built-in module for reading input one line at a time.
+Think of it like this:
+
+You want your program to understand what users type on the keyboard. The readline module provides the tools to do that.
+
+You don't need to install it using npm because it comes with Node.js.
+
+
+2. Create a readline interface
+-------------------------------
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout,
+  prompt: "$ "
+});
+
+This is where we create our terminal interface.
+
+Let's break it down.
+
+A. const rl
+const rl =
+
+
+- const → Creates a variable that cannot be reassigned.
+- rl → Our variable name.
+- = → Assigns a value.
+We call it rl as a short name for readline.
