@@ -124,10 +124,13 @@ export function handleBuiltin(command, args, rl) {
 
         // 5. exit
         case "exit":
+            // Close the readline interface and exit the shell
             rl.close();
+            // Return true to indicate that the command was handled successfully
             return true;
-
+// If the command is not recognized as a builtin, return false to indicate that it was not handled
         default:
+            // Return false to indicate that the command was not handled
             return false;
     }
 }
