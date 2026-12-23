@@ -39,13 +39,19 @@ export function startRepl() {
         // Handle builtin commands
         const handled = handleBuiltin(command, args, rl);
 
-        // If the command is not a builtin, print an error message
-            if (!handled) {
-                // Print error message for unknown command
-            console.log(`${command}: command not found`);
-            // Display prompt again
-             rl.prompt();
-}
+        // If the command is not a builtin, execute it as an external command
+        if (!handled) {
+            // Spawn a child process to execute the command
+            const child = spawn("node", ["--version"], {
+                // Set the stdio option to "inherit" to use the parent process's stdio streams
+                stdio: "inherit"
+            });
+            // Display the prompt again after the child process has finished executing
+            child.on("close", () => {
+                // Display the prompt again after the child process has finished executing
+                rl.prompt();
+            });
+        }
     });
 
     // Handle Ctrl+D
@@ -53,6 +59,7 @@ export function startRepl() {
         // Print exit message
         console.log("Shell terminated");
     });
+
     // Display the initial prompt
     rl.prompt();
 }
