@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+// myshell/shell.js
+import { spawn } from "node:child_process";
 // myshell/src/REPL.js
 import readline from "node:readline";
 // Import the handleBuiltin function from Builtin.js
@@ -10,8 +12,11 @@ export function startRepl() {
 
     // Create terminal interface
     const rl = readline.createInterface({
+        // Set the input and output streams for the readline interface
         input: process.stdin,
+        // Set the output stream for the readline interface
         output: process.stdout,
+        // Set the prompt string for the readline interface
         prompt: "$ "
     });
 
@@ -22,7 +27,9 @@ export function startRepl() {
 
         // Handle empty input
         if (commandLine === "") {
+            // If the input line is empty, display the prompt again
             rl.prompt();
+            // Return early to avoid further processing
             return;
         }
 
